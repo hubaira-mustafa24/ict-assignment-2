@@ -1,0 +1,120 @@
+
+const readline = require("readline");
+
+const rl = readline.createInterface({
+    input: process.stdin,
+    output: process.stdout
+});
+
+let tasks = [];
+
+// Function to add a task
+function addTask() {
+    rl.question("Enter your task: ", function(task) {
+
+        if (task.trim() === "") {
+            console.log("Task cannot be empty!");
+        } else {
+            tasks.push(task);
+            console.log("Task added successfully!");
+        }
+
+        showMenu();
+    });
+}
+
+// Function to remove a task
+function removeTask() {
+    displayTasks();
+
+    if (tasks.length === 0) {
+        showMenu();
+        return;
+    }
+
+    rl.question("Enter task index to remove: ", function(index) {
+
+        let i = Number(index);
+
+        if (Number.isInteger(i) && i >= 1 && i <= tasks.length) {
+            tasks.splice(i - 1, 1);
+            console.log("Task removed successfully!");
+        } else {
+            console.log("Invalid task index!");
+        }
+
+        showMenu();
+    });
+}
+
+// Function to display all tasks
+function displayTasks() {
+
+    if (tasks.length === 0) {
+        console.log("No tasks available.");
+    } else {
+        console.log("\nYour Tasks:");
+
+        for (let i = 0; i < tasks.length; i++) {
+            console.log((i + 1) + ". " + tasks[i]);
+        }
+    }
+}
+
+// Function to clear all tasks
+function clearTasks() {
+    tasks = [];
+    console.log("All tasks have been cleared!");
+    showMenu();
+}
+
+// Function to display menu
+function showMenu() {
+
+    console.log("\n===== TO-DO LIST =====");
+    console.log("1. Add");
+    console.log("2. Remove");
+    console.log("3. View");
+    console.log("4. Clear");
+    console.log("5. Exit");
+
+    rl.question("Enter your command: ", function(command) {
+
+        switch (command.toLowerCase()) {
+
+            case "add":
+            case "1":
+                addTask();
+                break;
+
+            case "remove":
+            case "2":
+                removeTask();
+                break;
+
+            case "view":
+            case "3":
+                displayTasks();
+                showMenu();
+                break;
+
+            case "clear":
+            case "4":
+                clearTasks();
+                break;
+
+            case "exit":
+            case "5":
+                console.log("Goodbye!");
+                rl.close();
+                break;
+
+            default:
+                console.log("Invalid command!");
+                showMenu();
+        }
+    });
+}
+
+// Start program
+showMenu();
